@@ -1,10 +1,9 @@
-<!DOCTYPE html><html><head><title>PayrollIQ AI</title><link rel="stylesheet" href="style.css"></head>
-<footer style="text-align:center;padding:20px">Built by Akash S | PayrollIQ AI</footer>
-<body><header>PayrollIQ AI</header><main>
-<section class="card"><h2>Payslip Summary</h2><p>Basic: ₹30,000</p><p>HRA: ₹12,000</p><p>PF: ₹3,600</p><h3>Net Salary: ₹38,400</h3></section>
-<section class="card"><h2>Ask HR Assistant</h2><div id="chat"></div><input id="q" placeholder="Why PF deducted?"><button onclick="ask()">Ask</button></section>
-<section class="card"><h2>Salary Calculator</h2><input id="basic" placeholder="Enter Basic Salary"><button onclick="calc()">Calculate</button><p id="result"></p></section>
-<section class="card"><h2>Leave Balance</h2><p>Casual Leave: 8 / 12</p><p>Sick Leave: 9 / 10</p><p>Work From Home: 2 days/week</p></section>
-<section class="card"><h2>Salary Chart</h2><div style="background:#173f2c;color:white;padding:10px;width:80%">Basic ₹30,000</div><div style="background:#2f6fed;color:white;padding:10px;width:40%;margin-top:8px">HRA ₹12,000</div><div style="background:#e86a2c;color:white;padding:10px;width:20%;margin-top:8px">PF ₹3,600</div></section>
-<section class="card"><h2>Employee Login</h2><input placeholder="Employee ID"><br><br><input type="password" placeholder="Password"><br><br><button onclick="alert('Login successful')">Login</button></section>
-</main><script src="script.js"></script></body></html>
+<!DOCTYPE html><html><head><title>PayrollIQ AI</title><link rel="stylesheet" href="style.css"></head><body>
+<aside><h2>PayrollIQ AI</h2><p>Dashboard</p><p>Employees</p><p>Payroll</p><p>Leave</p><p>Reports</p><p>Settings</p></aside>
+<div class="main"><header><input placeholder="Search employee, payroll..."><b>Akash S</b></header>
+<div class="kpis"><div class="card">Total Employees<h2>128</h2></div><div class="card">Monthly Payroll<h2>₹18.4L</h2></div><div class="card">Pending Leave<h2>7</h2></div><div class="card">Net Salary<h2>₹38,400</h2></div></div>
+<div class="grid"><section class="card"><h2>Ask HR Assistant</h2><div id="chat"></div><input id="q" placeholder="Why PF deducted?"><button onclick="ask()">Ask</button></section>
+<section class="card"><h2>Payslip Summary</h2><p>Basic ₹30,000</p><p>HRA ₹12,000</p><p>PF ₹3,600</p><h3>Net ₹38,400</h3></section>
+<section class="card"><h2>Salary Calculator</h2><input id="basic" placeholder="Basic Salary"><button onclick="calc()">Calculate</button><p id="result"></p></section>
+<section class="card"><h2>Leave Balance</h2><p>Casual 8/12</p><p>Sick 9/10</p><p>WFH 2/week</p></section></div>
+<footer>Built by Akash S | PayrollIQ AI</footer></div><script src="script.js"></script></body></html>
