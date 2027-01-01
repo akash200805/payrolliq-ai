@@ -1,1 +1,2 @@
 async function ask(){const q=document.getElementById('q').value;const chat=document.getElementById('chat');chat.innerHTML+=`<p><b>You:</b> ${q}</p>`;const r=await fetch('http://127.0.0.1:8000/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q})});const d=await r.json();chat.innerHTML+=`<p><b>AI:</b> ${d.answer}</p>`;}
+function calc(){const b=+document.getElementById('basic').value;const hra=b*0.4,pf=b*0.12,net=b+hra-pf;document.getElementById('result').innerHTML=`HRA: ₹${hra}<br>PF: ₹${pf}<br><b>Net Salary: ₹${net}</b>`;}
