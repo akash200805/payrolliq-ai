@@ -3,7 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
-import os
+import os, requests
 
 app = FastAPI(title="PayrollIQ AI")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"])
@@ -13,8 +13,19 @@ class Question(BaseModel):
 
 def load_policy():
     path = os.path.join(os.path.dirname(__file__), "..", "data", "hr_policy.txt")
-    lines = [l.strip() for l in open(path, encoding="utf-8") if l.strip()]
-    return lines
+    return [l.strip() for l in open(path, encoding="utf-8") if l.strip()]
+
+def generate(question, context):
+    key = os.getenv("GEMINI_API_KEY")
+    if not key:
+        return context
+    prompt = f"Answer using only this HR policy. Be short and friendly.\nPolicy: {context}\nQuestion: {question}"
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+    try:
+        r = requests.post(url, params={"key": key}, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=30)
+        return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    except Exception:
+        return context
 
 @app.get("/")
 def home():
@@ -29,4 +40,5 @@ def ask(q: Question):
     best = scores.argmax()
     if scores[best] < 0.15:
         return {"answer": "Sorry, I could not find this in HR policy. Please contact HR.", "source": "HR Policy", "score": float(scores[best])}
-    return {"answer": lines[best], "source": "HR Policy", "score": float(scores[best])}
+    context = lines[best]
+    return {"answer": generate(q.question, context), "source": context, "score": float(scores[best])}
