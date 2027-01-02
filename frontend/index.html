@@ -1,7 +1,45 @@
-<!DOCTYPE html><html><head><title>PayrollIQ AI</title><link rel="stylesheet" href="style.css"></head><body>
-<aside><h2>✦ PayrollIQ AI</h2><p>▦ Dashboard</p><p>👥 Employees</p><p>💰 Payroll</p><p>🌴 Leave</p><p>📊 Reports</p><p>👤 Contacts</p><p>❓ Help Center <span style="background:#00c896;padding:2px 7px;border-radius:50%">4</span></p><p>⚙️ Settings <span style="background:red;padding:2px 7px;border-radius:50%">1</span></p><div style="background:white;color:#171922;padding:16px;border-radius:16px;margin-top:36px"><b>Employee metric</b><br><small>Overall insights</small><h2>4.5 / 5.0</h2><p>Akash S<br>HR Admin</p></div></aside>
-<div class="main"><header><input placeholder="Search employee, payroll..."><button onclick="document.body.classList.toggle('light')">🌙 / ☀️</button><b>Akash S</b></header>
-<div class="kpis"><div class="card">Total Employees<h2>128</h2></div><div class="card">Monthly Payroll<h2>₹18.4L</h2></div><div class="card">Pending Leave<h2>7</h2></div><div class="card">Net Salary<h2>₹38,400</h2></div></div>
-<div class="grid"><section class="card"><h2>Ask HR Assistant</h2><div id="chat"></div><input id="q" placeholder="Why PF deducted?"><button onclick="ask()">Ask</button></section><section class="card"><h2>Payslip Summary</h2><p>Basic ₹30,000</p><p>HRA ₹12,000</p><p>PF ₹3,600</p><h3>Net ₹38,400</h3></section><section class="card"><h2>Salary Calculator</h2><input id="basic" placeholder="Basic Salary"><button onclick="calc()">Calculate</button><p id="result"></p></section><section class="card"><h2>Leave Balance</h2><p>Casual 8/12</p><p>Sick 9/10</p><p>WFH 2/week</p></section></div>
-<div class="grid"><section class="card"><h2>Top Employees</h2><p>👤 Akash S — HR Admin — ₹38,400</p><p>👤 Priya R — Developer — ₹52,000</p><p>👤 Rahul K — QA — ₹41,000</p></section><section class="card"><h2>Payroll Chart</h2><div style="background:#00c896;height:18px;width:80%;border-radius:8px"></div><p>Basic — 65%</p><div style="background:#2f6fed;height:18px;width:45%;border-radius:8px"></div><p>HRA — 26%</p><div style="background:#ff5a5a;height:18px;width:20%;border-radius:8px"></div><p>PF — 9%</p></section></div>
-<footer>Built by Akash S | PayrollIQ AI</footer></div><script src="script.js"></script></body></html>
+<!DOCTYPE html>
+<html><head><title>PayrollIQ AI | Zynex Labs</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<aside>
+<h2>✦ PayrollIQ AI</h2><small>by Zynex Labs</small>
+<button class="nav active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+<button class="nav" onclick="showPage('employees',this)">👥 Employees</button>
+<button class="nav" onclick="showPage('payroll',this)">💰 Payroll</button>
+<button class="nav" onclick="showPage('leave',this)">🌴 Leave</button>
+<button class="nav" onclick="showPage('reports',this)">📊 Reports</button>
+<button class="nav" onclick="showPage('settings',this)">⚙️ Settings</button>
+<div class="metric"><b>Employee metric</b><br><small>Overall insights</small><h2>4.5 / 5.0</h2><p>Akash S<br>HR Admin</p></div>
+</aside>
+<div class="main">
+<header><input id="search" placeholder="Search employee..." oninput="renderEmployees()"><button onclick="document.body.classList.toggle('dark')">🌙 / ☀️</button><b>Akash S</b></header>
+<section id="dashboard" class="page active">
+<div class="kpis">
+<div class="card">Total Employees<h2 id="totalEmp">0</h2></div>
+<div class="card">Monthly Payroll<h2 id="totalPay">₹0</h2></div>
+<div class="card">Pending Leave<h2 id="pendingLeave">2</h2></div>
+<div class="card">Avg Salary<h2 id="avgPay">₹0</h2></div>
+</div>
+<div class="grid">
+<section class="card"><h2>Ask HR Assistant</h2><div id="chat"></div><input id="q" placeholder="How many casual leaves?"><button onclick="ask()">Ask</button></section>
+<section class="card"><h2>Payroll Chart</h2><div class="bar" style="width:80%"></div><p>Basic — 65%</p><div class="bar blue" style="width:45%"></div><p>HRA — 26%</p><div class="bar red" style="width:20%"></div><p>PF — 9%</p></section>
+</div>
+</section>
+<section id="employees" class="page">
+<div class="card"><h2>Add Employee</h2><input id="empName" placeholder="Employee name"><input id="empRole" placeholder="Role"><input id="empSalary" type="number" placeholder="Monthly salary"><button onclick="addEmployee()">+ Add Employee</button></div>
+<div class="card"><h2>Employees</h2><div id="employeeList"></div></div>
+</section>
+<section id="payroll" class="page">
+<div class="card"><h2>Salary Calculator</h2><input id="basic" type="number" placeholder="Basic Salary"><button onclick="calc()">Calculate</button><p id="result"></p></div>
+<div class="card"><h2>Payslip Summary</h2><div id="payslipList"></div></div>
+</section>
+<section id="leave" class="page">
+<div class="card"><h2>Leave Requests</h2><div id="leaveList"></div></div>
+<div class="card"><h2>Leave Balance</h2><p>Casual 8/12</p><p>Sick 9/10</p><p>WFH 2/week</p></div>
+</section>
+<section id="reports" class="page"><div class="card"><h2>Reports</h2><p id="reportText"></p><button onclick="downloadReport()">Download Report</button></div></section>
+<section id="settings" class="page"><div class="card"><h2>Settings</h2><p>Company: Zynex Labs</p><p>Product: PayrollIQ AI</p><button onclick="resetData()">Reset Demo Data</button></div></section>
+<footer>PayrollIQ AI by Zynex Labs | Built by Akash S</footer>
+</div>
+<script src="script.js"></script>
+</body></html>
