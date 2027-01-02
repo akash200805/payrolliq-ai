@@ -18,17 +18,14 @@ def load_policy():
 def generate(question, context):
     key = os.getenv("GEMINI_API_KEY")
     if not key:
-        return context + " [debug: no key]"
+        return context
     prompt = f"Answer using only this HR policy. Be short and friendly.\nPolicy: {context}\nQuestion: {question}"
-    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent"
+    url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent"
     try:
         r = requests.post(url, params={"key": key}, json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=30)
-        data = r.json()
-        if "candidates" not in data:
-            return context + f" [debug: {str(data)[:180]}]"
-        return data["candidates"][0]["content"]["parts"][0]["text"]
-    except Exception as e:
-        return context + f" [debug: {e}]"
+        return r.json()["candidates"][0]["content"]["parts"][0]["text"]
+    except Exception:
+        return context
 
 @app.get("/")
 def home():
